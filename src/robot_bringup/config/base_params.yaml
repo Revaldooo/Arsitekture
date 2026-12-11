@@ -1,0 +1,13 @@
+# Jembatan ESP32 + odometri roda. Set use_serial=true di robot asli.
+/base_node:
+  ros__parameters:
+    use_serial: false        # true jika ESP32 tersambung USB
+    serial_port: /dev/ttyUSB0
+    baud_rate: 115200
+    wheel_radius: 0.05       # m
+    wheel_separation: 0.30   # m (jarak roda kiri-kanan)
+    ticks_per_rev: 1320.0    # sesuaikan encoder + gearbox
+    odom_frame: odom
+    base_frame: base_footprint
+    loop_hz: 50.0
+    max_wheel_speed: 2.0

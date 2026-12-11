@@ -1,0 +1,28 @@
+# Kontroler simulasi Gazebo (gz_ros2_control). Odom dipublish diff_drive_controller.
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: [left_wheel_joint]
+    right_wheel_names: [right_wheel_joint]
+    wheel_separation: 0.075
+    wheel_radius: 0.02
+    use_stamped_vel: true         # terima geometry_msgs/TwistStamped di .../cmd_vel (dari twist_stamper)
+    cmd_vel_timeout: 0.5
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: true
+    # kinematika dibatasi agar perilaku mirip motor DC kecil
+    linear.x.has_velocity_limits: true
+    linear.x.min_velocity: -0.3
+    linear.x.max_velocity: 0.3
+    angular.z.has_velocity_limits: true
+    angular.z.min_velocity: -0.8
+    angular.z.max_velocity: 0.8

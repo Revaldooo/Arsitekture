@@ -1,0 +1,63 @@
+# Threshold warna HSV — EDIT DI SINI untuk kalibrasi arena/lighting (arena_30x30).
+# OpenCV HSV: H 0-179, S 0-255, V 0-255. Merah butuh 2 range (wrap 0/180).
+/vision_node:
+  ros__parameters:
+    camera_topic: /camera/image_raw
+    debug_topic: /gate/debug_image
+    show_window: false
+    publish_debug: true
+    min_contour_area: 150.0
+    blur_kernel: 5
+    morph_kernel: 5
+    # multi-gate terdekat (area terbesar + kunci histerezis)
+    max_candidates: 4
+    switch_ratio: 1.3
+    lock_timeout: 1.0
+    lock_pixel_tol: 80.0
+    max_vertical_diff: 200.0
+    # merah range-1 (0-10)
+    red_h1_min: 0
+    red_s1_min: 120
+    red_v1_min: 70
+    red_h1_max: 10
+    red_s1_max: 255
+    red_v1_max: 255
+    # merah range-2 (170-180)
+    red_h2_min: 170
+    red_s2_min: 120
+    red_v2_min: 70
+    red_h2_max: 180
+    red_s2_max: 255
+    red_v2_max: 255
+    # hijau (35-85)
+    green_h_min: 35
+    green_s_min: 80
+    green_v_min: 40
+    green_h_max: 85
+    green_s_max: 255
+    green_v_max: 255
+    # Biru: box pasangan final dan balok biru start.
+    blue_h_min: 95
+    # Singkirkan lantai biru muda; box biru jauh lebih jenuh.
+    blue_s_min: 150
+    blue_v_min: 40
+    blue_h_max: 135
+    blue_s_max: 255
+    blue_v_max: 255
+    object_box_aspect_min: 1.2
+    # box_blue world tinggi 25 cm; jangan pakai batas rasio gate yang horizontal.
+    blue_box_aspect_min: 0.25
+    blue_box_aspect_max: 1.5
+    start_blue_aspect_min: 1.2
+    start_blue_aspect_max: 4.0
+    start_blue_height_m: 0.25
+    start_blue_depth_m: 0.08
+    camera_horizontal_fov: 1.047
+    # Box hijau final juga bisa tampak tinggi/vertikal; ini terpisah dari filter gate.
+    final_green_box_aspect_min: 0.25
+    final_green_box_aspect_max: 1.5
+    # Silinder hijau lebih bulat; kepenuhan kontur box biasanya mendekati 1.
+    final_green_box_min_rectangularity: 0.85
+    # Abaikan blob yang menutupi hampir seluruh frame (misalnya lantai).
+    blue_box_max_frame_fraction: 0.65
+    capture_dir: /home/revaldo/Documents/arsitektur/box_captures

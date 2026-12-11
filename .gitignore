@@ -1,0 +1,15 @@
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Hasil capture sementara & IDE
+box_captures/
+.vscode/
+.idea/

@@ -1,0 +1,31 @@
+# Kontrol navigasi gate -> /cmd_vel (simulasi Gazebo, arena_30x30)
+# Disetel agar tidak limit-cycle: kp sedang + v minimal agar terus maju.
+# arena_30x30: loop-track 30x30, 10 gate merah-hijau (hijau=luar, merah=dalam),
+# start di start_box (10.528, -12.805) menghadap +Y. Urutan tempuh:
+# R3 -> R2 -> R1 (timur), T4 -> T3 -> T2 -> T1 (utara), L1 -> L2 -> L3 (barat).
+/navigator_node:
+  ros__parameters:
+    linear_speed: 0.10      # m/s saat lurus (kecepatan dikurangi setengah)
+    max_angular: 0.45       # rad/s max belok
+    kp_angular: 1.2         # gain proporsional thd err_x
+    min_linear: 0.03        # lantai kecepatan maju (setengah dari sebelumnya)
+    err_deadband: 0.04      # abaikan error kecil
+    search_delay: 1.0       # tunggu gate hilang sebelum mulai bergerak mencari
+    search_forward_time: 8.0 # maju 5 detik sebelum rotasi mencari gate
+    search_forward_speed: 0.10 # m/s saat maju mencari gate
+    search_forward_angular: 0.08 # sedikit serong kiri sebelum rotasi
+    search_angular: 0.25    # rotasi kiri saat mencari gate
+    object_pass_speed: 0.08 # m/s saat melewati midpoint pasangan box akhir
+    object_detect_timeout: 0.7 # toleransi hilang sesaat sebelum anggap box terlewati
+    start_blue_stop_distance: 0.20 # berhenti 20 cm dari permukaan balok biru start
+    pass_time: 8.0          # batas waktu maksimum PASS
+    pass_speed: 0.10        # m/s saat melewati gate (setengah dari sebelumnya)
+    pass_err_max: 0.25      # toleransi kelurusan arah masuk gate
+    pass_dist: 0.35         # jarak maju (35 cm) untuk lolos gate
+    total_gates: 10         # jumlah gate arena
+    cmd_rate_hz: 20.0
+    min_gate_sep_px: 250.0  # separasi piksel pertanda gate sudah dekat (~35-40 cm)
+    align_err_tol: 0.06     # toleransi kelurusan arah tengah saat ALIGN
+    min_bbox_ratio: 0.60    # rasio minimal kesamaan ukuran bbox kedua pilar (min_area / max_area)
+    align_hold: 0.25        # durasi tahan kondisi seimbang sebelum PASS (detik)
+    align_timeout: 2.5      # batas waktu proses ALIGN (detik)
